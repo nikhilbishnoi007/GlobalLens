@@ -1,4 +1,5 @@
-import 'package:app/screens/home_screen.dart';
+// import 'package:app/screens/home_screen.dart';
+import 'package:app/screens/landing_screen.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -12,7 +13,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'GlobalLens',
-      home: const HomeScreen(),
+      home: const LandingScreen(),
     );
   }
 }
