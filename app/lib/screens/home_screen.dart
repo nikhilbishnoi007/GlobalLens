@@ -5,6 +5,7 @@ import 'package:app/services/data.dart';
 import 'package:app/services/news.dart';
 import 'package:app/services/slider_data.dart';
 import 'package:app/widgets/home_widget.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -31,11 +32,18 @@ class _HomeScreenState extends State<HomeScreen> {
       loading = false;
     });
   }
+  Future<void> getSlider() async{
+   SliderData slider=SliderData();
+   await slider.getTopNews();
+   setState(() {
+     sliders=slider.topNews;
+   });
+  }
 
   @override
   void initState() {
     categories = getCatogories();
-    sliders = getSlider();
+    getSlider();
     getNews();
     super.initState();
   }
@@ -101,10 +109,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   SizedBox(height: 10),
                   CarouselSlider.builder(
-                    itemCount: sliders.length,
+                    itemCount: 10,
                     itemBuilder: (context, index, realIndex) {
-                      String image = sliders[index].image!;
-                      String name = sliders[index].name!;
+                      String image = sliders[index].urlToImage!;
+                      String name = sliders[index].title!;
                       return buildImage(image, name, index);
                     },
                     options: CarouselOptions(
@@ -169,8 +177,8 @@ class _HomeScreenState extends State<HomeScreen> {
       borderRadius: BorderRadius.circular(10),
       child: Stack(
         children: [
-          Image.asset(
-            image,
+          CachedNetworkImage(
+            imageUrl: image,
             fit: BoxFit.cover,
             width: MediaQuery.of(context).size.width,
             height: 200,
@@ -200,7 +208,7 @@ class _HomeScreenState extends State<HomeScreen> {
   );
   Widget buildIndicator() => AnimatedSmoothIndicator(
     activeIndex: activeIndex,
-    count: sliders.length,
+    count: 10,
     effect: SlideEffect(
       dotWidth: 12,
       dotHeight: 8,
