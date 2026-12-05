@@ -44,6 +44,22 @@ class _HomeScreenState extends State<HomeScreen> {
     });
   }
 
+  Future<void> refreshNews() async {
+    final newsClass = News();
+    SliderData slider = SliderData();
+    await Future.wait([newsClass.getNews(), slider.getTopNews()]);
+    if (!mounted) return;
+    setState(() {
+      if (slider.topNews.isNotEmpty) {
+        sliders = slider.topNews;
+        activeIndex = 0;
+      }
+      if (newsClass.news.isNotEmpty) {
+        articles = newsClass.news;
+      }
+    });
+  }
+
   @override
   void initState() {
     categories = getCatogories();
@@ -71,126 +87,130 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       body: loading
           ? Center(child: CircularProgressIndicator())
-          : SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Container(
-                    margin: EdgeInsets.only(left: 16),
-                    height: 70,
-                    child: ListView.builder(
-                      scrollDirection: Axis.horizontal,
+          : RefreshIndicator(
+              onRefresh: refreshNews,
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      margin: EdgeInsets.only(left: 16),
+                      height: 70,
+                      child: ListView.builder(
+                        scrollDirection: Axis.horizontal,
+                        shrinkWrap: true,
+                        itemCount: categories.length,
+                        itemBuilder: (context, index) {
+                          return CategoryTile(
+                            image: categories[index].image!,
+                            catergoryName: categories[index].categoryName!,
+                          );
+                        },
+                      ),
+                    ),
+                    SizedBox(height: 20),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 10.0, right: 10.0),
+                      child: Row(
+                        mainAxisAlignment: .spaceBetween,
+                        children: [
+                          Text(
+                            "Breaking News!",
+                            style: TextStyle(fontSize: 18, fontWeight: .bold),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => BreakingNewsScreen(),
+                                ),
+                              );
+                            },
+                            child: Text(
+                              "View All",
+                              style: TextStyle(
+                                color: Colors.blue,
+                                fontSize: 16,
+                                fontWeight: .w500,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: 10),
+                    CarouselSlider.builder(
+                      itemCount: 5,
+                      itemBuilder: (context, index, realIndex) {
+                        String image = sliders[index].urlToImage!;
+                        String name = sliders[index].title!;
+                        String url = sliders[index].url!;
+                        return buildImage(image, name, url, index);
+                      },
+                      options: CarouselOptions(
+                        height: 200,
+                        autoPlay: true,
+                        viewportFraction: 1,
+                        enlargeCenterPage: true,
+                        enlargeStrategy: CenterPageEnlargeStrategy.height,
+                        onPageChanged: (index, reason) {
+                          setState(() {
+                            activeIndex = index;
+                          });
+                        },
+                      ),
+                    ),
+                    SizedBox(height: 30.0),
+                    Center(child: buildIndicator()),
+                    SizedBox(height: 20),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 10.0, right: 10.0),
+                      child: Row(
+                        mainAxisAlignment: .spaceBetween,
+                        children: [
+                          Text(
+                            "Trending News!",
+                            style: TextStyle(fontSize: 18, fontWeight: .bold),
+                          ),
+                          TextButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => TrendingNewsScreen(),
+                                ),
+                              );
+                            },
+                            child: Text(
+                              "View All",
+                              style: TextStyle(
+                                color: Colors.blue,
+                                fontSize: 16,
+                                fontWeight: .w500,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: 10),
+                    ListView.builder(
                       shrinkWrap: true,
-                      itemCount: categories.length,
-                      itemBuilder: (context, index) {
-                        return CategoryTile(
-                          image: categories[index].image!,
-                          catergoryName: categories[index].categoryName!,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: 10,
+                      itemBuilder: ((context, index) {
+                        return BlogTile(
+                          desc: articles[index].description!,
+                          imageUrl: articles[index].urlToImage!,
+                          title: articles[index].title!,
+                          url: articles[index].url!,
                         );
-                      },
+                      }),
                     ),
-                  ),
-                  SizedBox(height: 20),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 10.0, right: 10.0),
-                    child: Row(
-                      mainAxisAlignment: .spaceBetween,
-                      children: [
-                        Text(
-                          "Breaking News!",
-                          style: TextStyle(fontSize: 18, fontWeight: .bold),
-                        ),
-                        TextButton(
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => BreakingNewsScreen(),
-                              ),
-                            );
-                          },
-                          child: Text(
-                            "View All",
-                            style: TextStyle(
-                              color: Colors.blue,
-                              fontSize: 16,
-                              fontWeight: .w500,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: 10),
-                  CarouselSlider.builder(
-                    itemCount: 5,
-                    itemBuilder: (context, index, realIndex) {
-                      String image = sliders[index].urlToImage!;
-                      String name = sliders[index].title!;
-                      String url = sliders[index].url!;
-                      return buildImage(image, name, url, index);
-                    },
-                    options: CarouselOptions(
-                      height: 200,
-                      autoPlay: true,
-                      viewportFraction: 1,
-                      enlargeCenterPage: true,
-                      enlargeStrategy: CenterPageEnlargeStrategy.height,
-                      onPageChanged: (index, reason) {
-                        setState(() {
-                          activeIndex = index;
-                        });
-                      },
-                    ),
-                  ),
-                  SizedBox(height: 30.0),
-                  Center(child: buildIndicator()),
-                  SizedBox(height: 20),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 10.0, right: 10.0),
-                    child: Row(
-                      mainAxisAlignment: .spaceBetween,
-                      children: [
-                        Text(
-                          "Trending News!",
-                          style: TextStyle(fontSize: 18, fontWeight: .bold),
-                        ),
-                        TextButton(
-                          onPressed: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => TrendingNewsScreen(),
-                              ),
-                            );
-                          },
-                          child: Text(
-                            "View All",
-                            style: TextStyle(
-                              color: Colors.blue,
-                              fontSize: 16,
-                              fontWeight: .w500,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: 10),
-                  ListView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: 10,
-                    itemBuilder: ((context, index) {
-                      return BlogTile(
-                        desc: articles[index].description!,
-                        imageUrl: articles[index].urlToImage!,
-                        title: articles[index].title!,
-                        url: articles[index].url!,
-                      );
-                    }),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
     );
