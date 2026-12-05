@@ -2,6 +2,7 @@ import 'package:app/models/article_model.dart';
 import 'package:app/models/category_model.dart';
 import 'package:app/models/slider_model.dart';
 import 'package:app/screens/articleview_screen.dart';
+import 'package:app/screens/breakingnews_screen.dart';
 import 'package:app/services/data.dart';
 import 'package:app/services/news.dart';
 import 'package:app/services/slider_data.dart';
@@ -98,20 +99,24 @@ class _HomeScreenState extends State<HomeScreen> {
                           "Breaking News!",
                           style: TextStyle(fontSize: 18, fontWeight: .bold),
                         ),
-                        Text(
-                          "View All",
+                        TextButton(
+                          onPressed: (){
+                            Navigator.push(context, MaterialPageRoute(builder: (context)=>BreakingNewsScreen()));
+                          },
+                          child: Text("View All",
                           style: TextStyle(
                             color: Colors.blue,
                             fontSize: 16,
                             fontWeight: .w500,
                           ),
+                        )
                         ),
                       ],
                     ),
                   ),
                   SizedBox(height: 10),
                   CarouselSlider.builder(
-                    itemCount: 10,
+                    itemCount: 5,
                     itemBuilder: (context, index, realIndex) {
                       String image = sliders[index].urlToImage!;
                       String name = sliders[index].title!;
@@ -222,7 +227,7 @@ class _HomeScreenState extends State<HomeScreen> {
       );
   Widget buildIndicator() => AnimatedSmoothIndicator(
     activeIndex: activeIndex,
-    count: 10,
+    count: 5,
     effect: SlideEffect(
       dotWidth: 12,
       dotHeight: 8,
