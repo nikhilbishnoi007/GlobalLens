@@ -9,7 +9,7 @@ class SliderData {
     try {
       final list = await ApiClient.fetchApi("top-headlines", {
         "country": "us",
-        "category": "business",
+        "category":"general"
       });
 
       topNews = list

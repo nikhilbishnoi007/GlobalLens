@@ -1,6 +1,7 @@
 import 'package:app/models/article_model.dart';
 import 'package:app/models/category_model.dart';
 import 'package:app/models/slider_model.dart';
+import 'package:app/screens/articleview_screen.dart';
 import 'package:app/services/data.dart';
 import 'package:app/services/news.dart';
 import 'package:app/services/slider_data.dart';
@@ -81,8 +82,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       itemCount: categories.length,
                       itemBuilder: (context, index) {
                         return CategoryTile(
-                            image: categories[index].image!,
-                            catergoryName: categories[index].categoryName!,
+                          image: categories[index].image!,
+                          catergoryName: categories[index].categoryName!,
                         );
                       },
                     ),
@@ -114,7 +115,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     itemBuilder: (context, index, realIndex) {
                       String image = sliders[index].urlToImage!;
                       String name = sliders[index].title!;
-                      return buildImage(image, name, index);
+                      String url = sliders[index].url!;
+                      return buildImage(image, name, url, index);
                     },
                     options: CarouselOptions(
                       height: 200,
@@ -172,41 +174,52 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget buildImage(String image, String name, int index) => Container(
-    margin: const EdgeInsets.symmetric(horizontal: 5),
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(10),
-      child: Stack(
-        children: [
-          CachedNetworkImage(
-            imageUrl: image,
-            fit: BoxFit.cover,
-            width: MediaQuery.of(context).size.width,
-            height: 200,
-          ),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            child: Container(
-              padding: const EdgeInsets.all(10),
-              color: Colors.black38,
-              child: Text(
-                name,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
+  Widget buildImage(String image, String name, String url, int index) =>
+      GestureDetector(
+        onTap: () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ArticleViewScreen(url: url),
+            ),
+          );
+        },
+        child: Container(
+          margin: const EdgeInsets.symmetric(horizontal: 5),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: Stack(
+              children: [
+                CachedNetworkImage(
+                  imageUrl: image,
+                  fit: BoxFit.cover,
+                  width: MediaQuery.of(context).size.width,
+                  height: 200,
                 ),
-              ),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  child: Container(
+                    padding: const EdgeInsets.all(10),
+                    color: Colors.black38,
+                    child: Text(
+                      name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
-        ],
-      ),
-    ),
-  );
+        ),
+      );
   Widget buildIndicator() => AnimatedSmoothIndicator(
     activeIndex: activeIndex,
     count: 10,
