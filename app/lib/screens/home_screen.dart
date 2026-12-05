@@ -3,6 +3,7 @@ import 'package:app/models/category_model.dart';
 import 'package:app/models/slider_model.dart';
 import 'package:app/screens/articleview_screen.dart';
 import 'package:app/screens/breakingnews_screen.dart';
+import 'package:app/screens/trendingnews_screen.dart';
 import 'package:app/services/data.dart';
 import 'package:app/services/news.dart';
 import 'package:app/services/slider_data.dart';
@@ -100,16 +101,22 @@ class _HomeScreenState extends State<HomeScreen> {
                           style: TextStyle(fontSize: 18, fontWeight: .bold),
                         ),
                         TextButton(
-                          onPressed: (){
-                            Navigator.push(context, MaterialPageRoute(builder: (context)=>BreakingNewsScreen()));
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => BreakingNewsScreen(),
+                              ),
+                            );
                           },
-                          child: Text("View All",
-                          style: TextStyle(
-                            color: Colors.blue,
-                            fontSize: 16,
-                            fontWeight: .w500,
+                          child: Text(
+                            "View All",
+                            style: TextStyle(
+                              color: Colors.blue,
+                              fontSize: 16,
+                              fontWeight: .w500,
+                            ),
                           ),
-                        )
                         ),
                       ],
                     ),
@@ -148,12 +155,22 @@ class _HomeScreenState extends State<HomeScreen> {
                           "Trending News!",
                           style: TextStyle(fontSize: 18, fontWeight: .bold),
                         ),
-                        Text(
-                          "View All",
-                          style: TextStyle(
-                            color: Colors.blue,
-                            fontSize: 16,
-                            fontWeight: .w500,
+                        TextButton(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => TrendingNewsScreen(),
+                              ),
+                            );
+                          },
+                          child: Text(
+                            "View All",
+                            style: TextStyle(
+                              color: Colors.blue,
+                              fontSize: 16,
+                              fontWeight: .w500,
+                            ),
                           ),
                         ),
                       ],
@@ -163,7 +180,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ListView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    itemCount: articles.length,
+                    itemCount: 10,
                     itemBuilder: ((context, index) {
                       return BlogTile(
                         desc: articles[index].description!,
