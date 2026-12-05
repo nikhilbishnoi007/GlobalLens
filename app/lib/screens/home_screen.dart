@@ -28,16 +28,17 @@ class _HomeScreenState extends State<HomeScreen> {
     News newsClass = News();
     await newsClass.getNews();
     setState(() {
-    articles = newsClass.news;
+      articles = newsClass.news;
       loading = false;
     });
   }
-  Future<void> getSlider() async{
-   SliderData slider=SliderData();
-   await slider.getTopNews();
-   setState(() {
-     sliders=slider.topNews;
-   });
+
+  Future<void> getSlider() async {
+    SliderData slider = SliderData();
+    await slider.getTopNews();
+    setState(() {
+      sliders = slider.topNews;
+    });
   }
 
   @override
@@ -80,8 +81,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       itemCount: categories.length,
                       itemBuilder: (context, index) {
                         return CategoryTile(
-                          image: categories[index].image!,
-                          catergoryName: categories[index].categoryName!,
+                            image: categories[index].image!,
+                            catergoryName: categories[index].categoryName!,
                         );
                       },
                     ),
@@ -154,7 +155,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   SizedBox(height: 10),
                   ListView.builder(
                     shrinkWrap: true,
-                     physics: const NeverScrollableScrollPhysics(),
+                    physics: const NeverScrollableScrollPhysics(),
                     itemCount: articles.length,
                     itemBuilder: ((context, index) {
                       return BlogTile(
