@@ -44,7 +44,6 @@ class _CategoryScreenState extends State<CategoryScreen> {
         margin: EdgeInsets.all(1),
         child: ListView.builder(
           shrinkWrap: true,
-          // physics: const NeverScrollableScrollPhysics(),
           itemCount: showCategories.length,
           itemBuilder: ((context, index) {
             return CategoryWidget(

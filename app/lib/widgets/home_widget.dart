@@ -14,8 +14,13 @@ class CategoryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: (){
-        Navigator.push(context, MaterialPageRoute(builder: (context)=>CategoryScreen(name: catergoryName)));
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => CategoryScreen(name: catergoryName),
+          ),
+        );
       },
       child: Container(
         margin: EdgeInsets.only(right: 16),
@@ -31,7 +36,7 @@ class CategoryTile extends StatelessWidget {
                 fit: BoxFit.cover,
               ),
             ),
-      
+
             Container(
               width: 120,
               height: 70,
