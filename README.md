@@ -75,15 +75,17 @@ lib/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/nikhilbishnoi007/globallens.git
-cd globallens/app
+git clone https://github.com/nikhilbishnoi007/GlobalLens.git
 
-# 2. Install dependencies
+# 2. Go to project root
+cd GlobalLens/app
+
+# 3. Install dependencies
 flutter pub get
 
-# 3. Create your .env file (see Configuration below)
+# 4. Create your .env file (see Configuration below)
 
-# 4. Run the app
+# 5. Run the app
 flutter run
 ```
 
